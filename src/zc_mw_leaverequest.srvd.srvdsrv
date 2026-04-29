@@ -1,0 +1,4 @@
+@EndUserText.label: 'Leave Request'
+define service ZC_MW_LeaveRequest {
+  expose ZC_MW_LeaveRequest as LeaveRequest;
+}

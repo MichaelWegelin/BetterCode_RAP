@@ -1,0 +1,46 @@
+managed implementation in class zbp_i_mw_leaverequest unique;
+strict ( 2 );
+
+define behavior for ZI_MW_LeaveRequest alias LeaveRequest
+persistent table zmw_leave_req
+lock master
+authorization master ( instance )
+etag master LastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly, numbering : managed ) RequestUUID;
+  field ( mandatory ) EmployeeName, StartDate, EndDate;
+
+  field ( readonly )
+    Status,
+    LocalCreatedBy,
+    LocalCreatedAt,
+    LocalLastChangedBy,
+    LocalLastChangedAt,
+    LastChangedAt;
+
+  determination setInitialStatus on modify { create; }
+
+  validation validateDates on save { create; update; }
+  validation validateEmployeeName on save { create; update; }
+
+  action approve result [1] $self;
+  action reject  result [1] $self;
+
+  mapping for zmw_leave_req
+  {
+    RequestUUID            = request_uuid;
+    EmployeeName           = employee_name;
+    StartDate              = start_date;
+    EndDate                = end_date;
+    Status                 = status;
+    LocalCreatedBy         = local_created_by;
+    LocalCreatedAt         = local_created_at;
+    LocalLastChangedBy     = local_last_changed_by;
+    LocalLastChangedAt     = local_last_changed_at;
+    LastChangedAt          = last_changed_at;
+  }
+}
